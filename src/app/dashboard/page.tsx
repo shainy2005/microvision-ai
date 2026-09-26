@@ -32,6 +32,7 @@ export default function DashboardPage() {
   const [latestAnalysis, setLatestAnalysis] =
     useState<LatestAnalysis | null>(null);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
+  const [userInitial, setUserInitial] = useState("U");
 
   const handleLogout = async () => {
     const supabase = createClient();
@@ -56,6 +57,16 @@ export default function DashboardPage() {
           setIsLoadingStats(false);
           return;
         }
+
+        // Get the logged-in user's name/email
+        const displayName =
+          user.user_metadata?.full_name ||
+          user.user_metadata?.name ||
+          user.email ||
+          "User";
+
+        // Show the first letter of the logged-in user's name
+        setUserInitial(displayName.charAt(0).toUpperCase());
 
         // Get total number of analyses
         const { count, error: countError } = await supabase
@@ -125,7 +136,7 @@ export default function DashboardPage() {
             </button>
 
             <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm font-semibold text-cyan-200">
-              S
+              {userInitial}
             </div>
           </div>
         </div>
