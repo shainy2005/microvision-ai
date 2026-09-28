@@ -42,10 +42,11 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#050607] text-white">
-      {/* =========================================================
-          ANIMATION STYLES
-      ========================================================== */}
       <style jsx global>{`
+        /* =========================================================
+           BACKGROUND ANIMATIONS
+           ========================================================= */
+
         @keyframes semFadeIn {
           from {
             opacity: 0;
@@ -67,29 +68,99 @@ export default function Home() {
           }
         }
 
-        @keyframes scanBeam {
+        /* =========================================================
+           SMOOTH SEM SCANNER
+           ========================================================= */
+
+        @keyframes semScanner {
           0% {
-            transform: translateX(-120%) skewX(-12deg);
+            transform: translate3d(-125%, 0, 0);
             opacity: 0;
           }
 
-          10% {
-            opacity: 0.25;
+          12% {
+            opacity: 0.18;
           }
 
-          45% {
-            opacity: 0.16;
+          50% {
+            opacity: 0.13;
           }
 
-          70% {
+          88% {
             opacity: 0.08;
           }
 
           100% {
-            transform: translateX(120%) skewX(-12deg);
+            transform: translate3d(125%, 0, 0);
             opacity: 0;
           }
         }
+
+        @keyframes scanLine {
+          0% {
+            transform: translate3d(-125%, 0, 0);
+            opacity: 0;
+          }
+
+          12% {
+            opacity: 0.22;
+          }
+
+          50% {
+            opacity: 0.14;
+          }
+
+          88% {
+            opacity: 0.06;
+          }
+
+          100% {
+            transform: translate3d(125%, 0, 0);
+            opacity: 0;
+          }
+        }
+
+        @keyframes scanTrace {
+          0% {
+            transform: translate3d(-125%, 0, 0);
+            opacity: 0;
+          }
+
+          12% {
+            opacity: 0.18;
+          }
+
+          50% {
+            opacity: 0.11;
+          }
+
+          88% {
+            opacity: 0.04;
+          }
+
+          100% {
+            transform: translate3d(125%, 0, 0);
+            opacity: 0;
+          }
+        }
+
+        /* =========================================================
+           VERY SUBTLE SEM SCAN TEXTURE
+           ========================================================= */
+
+        @keyframes scanTexture {
+          0% {
+            background-position: 0 0;
+          }
+
+          100% {
+            background-position: 0 8px;
+          }
+        }
+
+        /* =========================================================
+           PARTICLES
+           ========================================================= */
 
         @keyframes particleFloat {
           0%,
@@ -104,6 +175,10 @@ export default function Home() {
           }
         }
 
+        /* =========================================================
+           HERO REVEAL
+           ========================================================= */
+
         @keyframes revealUp {
           from {
             opacity: 0;
@@ -116,6 +191,10 @@ export default function Home() {
           }
         }
 
+        /* =========================================================
+           BUTTON
+           ========================================================= */
+
         @keyframes borderPulse {
           0%,
           100% {
@@ -127,19 +206,40 @@ export default function Home() {
           }
         }
 
+        /* =========================================================
+           APPLY ANIMATIONS
+           ========================================================= */
+
         .sem-background {
           animation:
             semFadeIn 2.4s ease-out forwards,
-            slowSemZoom 22s ease-in-out 2.4s infinite;
+            slowSemZoom 30s linear 2.4s infinite;
+          will-change: transform, opacity;
         }
 
-        .scan-beam {
-          animation: scanBeam 8s ease-in-out 3s infinite;
+        .sem-scanner {
+          animation: semScanner 12s linear 3s infinite;
+          will-change: transform, opacity;
+        }
+
+        .sem-scan-line {
+          animation: scanLine 12s linear 3s infinite;
+          will-change: transform, opacity;
+        }
+
+        .sem-scan-trace {
+          animation: scanTrace 12s linear 3.15s infinite;
+          will-change: transform, opacity;
+        }
+
+        .sem-scan-texture {
+          animation: scanTexture 1.8s linear infinite;
         }
 
         .particle {
           animation: particleFloat var(--particle-duration)
             ease-in-out var(--particle-delay) infinite;
+          will-change: transform, opacity;
         }
 
         .hero-reveal-1 {
@@ -166,9 +266,16 @@ export default function Home() {
           animation: borderPulse 4s ease-in-out 2s infinite;
         }
 
+        /* =========================================================
+           REDUCED MOTION
+           ========================================================= */
+
         @media (prefers-reduced-motion: reduce) {
           .sem-background,
-          .scan-beam,
+          .sem-scanner,
+          .sem-scan-line,
+          .sem-scan-trace,
+          .sem-scan-texture,
           .particle,
           .hero-reveal-1,
           .hero-reveal-2,
@@ -188,22 +295,17 @@ export default function Home() {
 
       {/* =========================================================
           NAVIGATION
-      ========================================================== */}
+          ========================================================= */}
+
       <nav className="relative z-50 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
         <Logo />
 
         <div className="hidden items-center gap-8 text-sm text-slate-300/70 md:flex">
-          <a
-            href="#technology"
-            className="transition hover:text-white"
-          >
+          <a href="#technology" className="transition hover:text-white">
             Technology
           </a>
 
-          <a
-            href="#about"
-            className="transition hover:text-white"
-          >
+          <a href="#about" className="transition hover:text-white">
             About
           </a>
         </div>
@@ -217,17 +319,18 @@ export default function Home() {
       </nav>
 
       {/* =========================================================
-          CINEMATIC HERO
-      ========================================================== */}
+          HERO
+          ========================================================= */}
+
       <section
         className="relative min-h-[calc(100vh-88px)] overflow-hidden"
         onMouseLeave={() => setMouse({ x: 0, y: 0 })}
       >
-        {/* =====================================================
+        {/* =======================================================
             SEM BACKGROUND
-        ====================================================== */}
+            ======================================================= */}
+
         <div className="pointer-events-none absolute inset-0 overflow-hidden bg-black">
-          {/* Mouse parallax layer */}
           <div
             className="absolute -inset-6 transition-transform duration-300 ease-out"
             style={{
@@ -236,7 +339,6 @@ export default function Home() {
               }px, 0)`,
             }}
           >
-            {/* Actual SEM image */}
             <div
               className="sem-background absolute inset-0 bg-cover bg-center bg-no-repeat"
               style={{
@@ -245,30 +347,45 @@ export default function Home() {
             />
           </div>
 
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-black/25" />
+          {/* Dark cinematic grading */}
+          <div className="absolute inset-0 bg-black/28" />
 
-          {/* Text readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-transparent" />
 
-          {/* Bottom cinematic fade */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#050607] via-transparent to-black/10" />
 
-          {/* Subtle scientific tint */}
-          <div className="absolute inset-0 bg-cyan-950/10 mix-blend-screen" />
+          <div className="absolute inset-0 bg-cyan-950/8 mix-blend-screen" />
+
+          {/* Very subtle SEM scan texture */}
+          <div
+            className="sem-scan-texture absolute inset-0 opacity-[0.045]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to bottom, rgba(255,255,255,0.8) 0px, rgba(255,255,255,0.8) 1px, transparent 1px, transparent 5px)",
+            }}
+          />
         </div>
 
-        {/* =====================================================
-            SCANNING BEAM
-        ====================================================== */}
-        <div className="scan-beam pointer-events-none absolute inset-y-0 left-0 z-10 w-[38%] bg-gradient-to-r from-transparent via-cyan-100/20 to-transparent blur-md" />
+        {/* =======================================================
+            SEM SCANNING SYSTEM
+            ======================================================= */}
 
-        {/* Very subtle scan line */}
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 h-px bg-cyan-200/10" />
+        {/* Wide, soft illumination */}
+        <div className="sem-scanner pointer-events-none absolute inset-y-0 left-0 z-10 w-[34%] bg-gradient-to-r from-transparent via-cyan-100/[0.08] to-transparent blur-xl" />
 
-        {/* =====================================================
-            MICROSCOPIC PARTICLES
-        ====================================================== */}
+        {/* Narrow illumination core */}
+        <div className="sem-scan-line pointer-events-none absolute inset-y-0 left-0 z-10 w-[7%] bg-gradient-to-r from-transparent via-white/[0.12] to-transparent blur-sm" />
+
+        {/* Fine scanner line */}
+        <div className="sem-scan-trace pointer-events-none absolute inset-y-0 left-0 z-10 w-px bg-cyan-100/30 shadow-[0_0_18px_rgba(207,250,254,0.22)]" />
+
+        {/* Very faint reference line */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 h-px bg-white/[0.035]" />
+
+        {/* =======================================================
+            FLOATING MICROSCOPIC PARTICLES
+            ======================================================= */}
+
         <div className="pointer-events-none absolute inset-0 z-20">
           {particles.map((particle, index) => (
             <span
@@ -282,24 +399,26 @@ export default function Home() {
                 opacity: 0.08,
                 filter: "blur(0.5px)",
                 ["--particle-delay" as string]: particle.delay,
-                ["--particle-duration" as string]: particle.duration,
+                ["--particle-duration" as string]:
+                  particle.duration,
               }}
             />
           ))}
         </div>
 
-        {/* =====================================================
+        {/* =======================================================
             HERO CONTENT
-        ====================================================== */}
+            ======================================================= */}
+
         <div className="relative z-30 mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl items-center px-6 py-20 lg:px-10 lg:py-24">
           <div className="max-w-3xl">
-            {/* Small label */}
+            {/* Badge */}
             <div className="hero-reveal-1 mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.22em] text-cyan-100/80 backdrop-blur-xl">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-200" />
               AI-assisted SEM analysis
             </div>
 
-            {/* Main heading */}
+            {/* Heading */}
             <h1 className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-8xl">
               <span className="hero-reveal-2 block">
                 See beyond
@@ -320,13 +439,15 @@ export default function Home() {
               through intelligent, AI-assisted image analysis.
             </p>
 
-            {/* CTA */}
+            {/* =================================================
+                CTA BUTTONS
+                ================================================= */}
+
             <div className="hero-reveal-5 mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/login"
                 className="analysis-button group relative flex items-center justify-center gap-2 overflow-hidden rounded-full border border-cyan-100/40 bg-cyan-100 px-6 py-3.5 text-sm font-semibold text-slate-950 transition duration-300 hover:scale-[1.025] hover:bg-white"
               >
-                {/* Button scanning highlight */}
                 <span className="absolute inset-y-0 -left-20 w-12 -skew-x-12 bg-white/70 blur-md transition-transform duration-700 group-hover:translate-x-[280px]" />
 
                 <span className="relative">
@@ -344,7 +465,10 @@ export default function Home() {
               </a>
             </div>
 
-            {/* Research indicators */}
+            {/* =================================================
+                RESEARCH INDICATORS
+                ================================================= */}
+
             <div className="hero-reveal-5 mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs text-white/45">
               <span className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-cyan-200/70" />
@@ -364,9 +488,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* =====================================================
-            SEM INFORMATION PANEL
-        ====================================================== */}
+        {/* =======================================================
+            SPECIMEN STATUS
+            ======================================================= */}
+
         <div className="pointer-events-none absolute bottom-8 right-6 z-30 hidden lg:block">
           <div className="rounded-xl border border-white/15 bg-black/45 px-4 py-3 backdrop-blur-xl">
             <p className="text-[9px] uppercase tracking-[0.25em] text-white/35">
@@ -387,7 +512,10 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
+        {/* =======================================================
+            EXPLORE INDICATOR
+            ======================================================= */}
+
         <div className="absolute bottom-7 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-2 text-[9px] uppercase tracking-[0.3em] text-white/25 md:flex">
           <span>Explore</span>
 
@@ -396,8 +524,9 @@ export default function Home() {
       </section>
 
       {/* =========================================================
-          TECHNOLOGY SECTION
-      ========================================================== */}
+          TECHNOLOGY
+          ========================================================= */}
+
       <section
         id="technology"
         className="border-t border-white/5 bg-[#080b0d] px-6 py-20 lg:px-10"
@@ -420,7 +549,7 @@ export default function Home() {
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {/* Card 1 */}
+            {/* IMAGE ANALYSIS */}
             <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-7 transition hover:-translate-y-1 hover:bg-white/[0.04]">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/10">
                 <ScanSearch className="h-5 w-5 text-cyan-300" />
@@ -436,7 +565,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Card 2 */}
+            {/* AI INSIGHTS */}
             <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-7 transition hover:-translate-y-1 hover:bg-white/[0.04]">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/10">
                 <BrainCircuit className="h-5 w-5 text-cyan-300" />
@@ -452,7 +581,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Card 3 */}
+            {/* RESEARCH WORKFLOW */}
             <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-7 transition hover:-translate-y-1 hover:bg-white/[0.04]">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/10">
                 <ShieldCheck className="h-5 w-5 text-cyan-300" />
@@ -473,7 +602,8 @@ export default function Home() {
 
       {/* =========================================================
           FOOTER
-      ========================================================== */}
+          ========================================================= */}
+
       <footer
         id="about"
         className="border-t border-white/5 px-6 py-8 lg:px-10"
