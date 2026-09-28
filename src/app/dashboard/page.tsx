@@ -126,6 +126,13 @@ export default function DashboardPage() {
               History
             </Link>
 
+            <Link
+              href="/reports"
+              className="text-sm text-slate-400 transition hover:text-white"
+            >
+              Reports
+            </Link>
+            
             <button
               type="button"
               onClick={handleLogout}
